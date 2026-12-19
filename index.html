@@ -19,7 +19,7 @@
     <a class="nav-logo" href="#about">陈昌林<span>CHEN CHANGLIN</span></a>
     <ul class="nav-links">
       <li><a href="#about">关于</a></li>
-      <li><a href="#milestones">重大事件</a></li>
+      <li><a href="#milestones">年度纪要</a></li>
       <li><a href="#research">研究</a></li>
       <li><a href="#publications">论文</a></li>
       <li><a href="#contact">联系</a></li>
@@ -35,7 +35,7 @@
     </div>
     <div class="hero-text">
       <p class="eyebrow">ROBOTICS &amp; EMBODIED INTELLIGENCE</p>
-      <h1>陈昌林 <span class="en">Chen Changlin</span></h1>
+      <h1>陈昌林 <span class="en" lang="en">Chen Changlin</span> <span class="profile-age" id="profile-age" hidden></span></h1>
       <p class="subtitle">博士研究生 · 中国科学技术大学</p>
       <p class="subtitle-en">Ph.D. Student · University of Science and Technology of China</p>
       <p class="hero-intro">主要研究机器人控制、具身智能灵巧操作与多模态感知。</p>
@@ -62,15 +62,19 @@
 <section class="section milestones" id="milestones" aria-labelledby="milestones-title">
   <div class="container">
     <div class="section-heading">
-      <h2 class="section-title" id="milestones-title">重大事件</h2>
-      <span class="section-en" lang="en">MILESTONES</span>
+      <h2 class="section-title" id="milestones-title">年度纪要</h2>
+      <span class="section-en" lang="en">YEAR IN REVIEW</span>
     </div>
     <div class="milestone-year">
       <h3>2026<span>年</span></h3>
       <ol class="timeline milestone-list">
         <li>
           <time datetime="2026-12">12 月</time>
-          <p>论文在 <a href="https://scholar.google.com/citations?user=HjgPyDIAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 学术</a>上累计被引 <strong>100 次</strong>。<span>这只是我科研之路的开端。</span></p>
+          <p><strong>通用具身大模型项目</strong>与<strong>具身VLA-世界模型</strong><span><strong>数据自动标注系统</strong>立项。</span></p>
+        </li>
+        <li>
+          <time datetime="2026-12">12 月</time>
+          <p>论文引用数量在 <a href="https://scholar.google.com/citations?user=HjgPyDIAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 学术</a>上<span>累计被引<strong>破100 次</strong>。</span></p>
         </li>
         <li>
           <time datetime="2026-08">8 月</time>
@@ -82,7 +86,7 @@
         </li>
         <li>
           <time datetime="2026-05">5 月</time>
-          <p>受聘为一家上市集团的顾问，<span>兼任<strong>具身算法负责人</strong>。</span></p>
+          <p>受聘上市集团顾问，<span>担任<strong>具身算法负责人</strong>。</span></p>
         </li>
         <li>
           <time datetime="2026-04">4 月</time>
@@ -276,6 +280,27 @@
   const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 10);
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
+
+  // Use Beijing time for both the birthday and the next midnight refresh.
+  const ageLabel = document.getElementById('profile-age');
+  let ageTimer;
+  function updateAge() {
+    const beijing = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const year = beijing.getUTCFullYear();
+    const birthday = Date.UTC(year, 6, 16);
+    const age = year - 2002 - (beijing.getTime() < birthday ? 1 : 0);
+    ageLabel.textContent = age + ' 岁';
+    ageLabel.hidden = false;
+
+    const midnight = Date.UTC(year, beijing.getUTCMonth(), beijing.getUTCDate() + 1);
+    clearTimeout(ageTimer);
+    ageTimer = setTimeout(updateAge, midnight - beijing.getTime());
+  }
+  updateAge();
+  window.addEventListener('pageshow', updateAge);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateAge();
+  });
 </script>
 </body>
 </html>
