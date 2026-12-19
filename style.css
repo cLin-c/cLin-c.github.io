@@ -118,7 +118,7 @@ a:focus-visible, video:focus-visible { outline: 3px solid var(--primary); outlin
 .pub-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .ptag { font-size: 10px; color: var(--muted); padding: 1px 8px; border: 1px solid var(--border); border-radius: 3px; }
 .pub-video { min-width: 0; scroll-margin-top: 100px; }
-.pub-video video { display: block; width: 100%; height: auto; aspect-ratio: 960 / 544; background: #172423; border: 1px solid var(--border); border-radius: 5px; }
+.pub-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #172423; border: 1px solid var(--border); border-radius: 5px; }
 .pub-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 14px; font-size: 10px; color: var(--muted); margin-top: 10px; }
 
 /* Contacts */
