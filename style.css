@@ -75,6 +75,22 @@ a:focus-visible, video:focus-visible { outline: 3px solid var(--primary); outlin
 .tl-school { display: block; font-size: 14px; margin-top: 3px; }
 .tl-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
 
+/* Yearly milestones */
+.milestones { padding-bottom: 0; }
+.milestone-year { display: grid; grid-template-columns: minmax(120px, 16%) minmax(0, 1fr); gap: 24px; }
+.milestone-year + .milestone-year { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--border); }
+.milestone-year h3 { color: var(--primary); font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -1px; }
+.milestone-year h3 span { margin-left: 6px; font-size: 14px; font-weight: 500; }
+.timeline.milestone-list { margin-top: 5px; }
+.milestone-list li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; padding-bottom: 24px; font-size: 15px; }
+.milestone-list li::before { top: 9px; }
+.milestone-list li:last-child::after { content: ''; position: absolute; left: -1px; top: 0; height: 9px; border-left: 1px solid #cddbd4; }
+.milestone-list time { color: var(--primary); font-size: 13px; font-weight: 600; line-height: 27px; font-variant-numeric: tabular-nums; }
+.milestone-list p > span { display: inline-block; }
+.milestone-list strong { font-weight: 600; white-space: nowrap; }
+.milestone-list a { white-space: nowrap; font-weight: 500; text-decoration: underline; text-decoration-color: #abc7bf; }
+.milestone-list a:hover { text-decoration-color: currentColor; }
+
 /* Research */
 .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .research-card { padding: 30px; background: #fff; border: 1px solid var(--border); border-radius: 7px; }
@@ -154,6 +170,11 @@ a:focus-visible, video:focus-visible { outline: 3px solid var(--primary); outlin
   .bio-card:first-child { grid-row: auto; }
   .timeline { margin-top: 25px; }
   .timeline li { padding-bottom: 28px; }
+  .milestone-year { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .milestone-year h3 { font-size: 27px; }
+  .milestone-list li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 0 0 20px 18px; font-size: 14px; }
+  .milestone-list time { line-height: 25px; }
+  .milestone-list li::before { top: 8px; }
   .research-card { padding: 24px; }
   .research-card .rc-full { min-height: 0; }
   .pub-highlight { padding: 22px; gap: 22px; }
@@ -162,6 +183,9 @@ a:focus-visible, video:focus-visible { outline: 3px solid var(--primary); outlin
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .contact-card, .contact-card:nth-child(4), .contact-card:nth-child(5) { grid-column: auto; padding: 18px 20px; }
   .footer { padding: 24px 20px; font-size: 10px; }
+}
+@media (max-width: 359px) {
+  .milestone-list li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
